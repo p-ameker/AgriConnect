@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sell Products</title>
+</head>
+<body>
+  <h2>Add a Product to Sell</h2>
+  <form id="productForm" action="/add-product" method="POST" enctype="multipart/form-data">
+    <input type="text" name="name" placeholder="Product Name" required><br>
+    <input type="number" name="price" placeholder="Price" required><br>
+    <input type="number" name="quantity" placeholder="Quantity" required><br>
+    <textarea name="description" placeholder="Description"></textarea><br>
+    <input type="text" name="phone" placeholder="Phone Number" required><br>
+    <input type="email" name="contactEmail" placeholder="Email ID" required><br>
+    <input type="file" name="image" accept="image/*"><br>
+    <button type="submit">Add Product</button>
+  </form>
+  <style>
+    /* General Page Styling */
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f9f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* Card Container */
+form {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Heading */
+h2 {
+  text-align: center;
+  color: #2e7d32;
+  margin-bottom: 15px;
+  font-size: 22px;
+}
+
+/* Input & Textarea Fields */
+input, textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: #2e7d32;
+  box-shadow: 0 0 5px rgba(46, 125, 50, 0.3);
+}
+
+/* File Input */
+input[type="file"] {
+  border: none;
+  padding: 5px;
+}
+
+/* Submit Button */
+button {
+  background: #2e7d32;
+  color: white;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #256628;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  form {
+    width: 90%;
+  }
+}
+
+  </style>
+</body>
+</html>

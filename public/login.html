@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenFields - Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <h1>🌱 GreenFields Agriculture</h1>
+
+        <!-- Login Form -->
+        <form action="/login" method="POST" id="signin-form">
+            <label>Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label>Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Sign In</button>
+        </form>
+
+        <p class="redirect">
+            Don’t have an account? <a href="signup.html">Sign Up</a>
+        </p>
+        <p class="back-link"><a href="index.html">← Back to Home</a></p>
+    </div>
+
+    <!-- Simple validation -->
+    <script>
+        document.getElementById("signin-form").addEventListener("submit", function (event) {
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            if (!email || !password) {
+                alert("Please fill in all fields.");
+                event.preventDefault();
+            }
+        });
+    </script>
+</body>
+
+</html>

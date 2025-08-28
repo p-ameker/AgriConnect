@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Buy Products</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+    h2 { color: #2196f3; }
+    .product {
+      background: #fff;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    img { max-width: 150px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Available Products</h2>
+  <div id="productList"></div>
+
+  <script>
+    async function loadProducts() {
+      const res = await fetch("/products");
+      const products = await res.json();
+      const list = document.getElementById("productList");
+
+      list.innerHTML = "";
+      products.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "product";
+        div.innerHTML = `
+          <h3>${p.name}</h3>
+          <p><strong>Price:</strong> ₹${p.price}</p>
+          <p><strong>Quantity:</strong> ${p.quantity}</p>
+          <p><strong>Description:</strong> ${p.description || "N/A"}</p>
+          <p><strong>Contact:</strong> ${p.phone}, ${p.contactEmail}</p>
+          ${p.image ? `<img src="${p.image}" alt="Product">` : ""}
+        `;
+        list.appendChild(div);
+      });
+    }
+    loadProducts();
+  </script>
+</body>
+</html>
